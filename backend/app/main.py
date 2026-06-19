@@ -34,6 +34,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root_route():
+    return {
+        "status": "healthy",
+        "message": "Inventory & Order Management API is online",
+        "documentation": "/docs"
+    }
+
 # --- Exception Handlers ---
 @app.exception_handler(crud.EntityNotFoundException)
 def handle_entity_not_found(request, exc: crud.EntityNotFoundException):
