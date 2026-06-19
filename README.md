@@ -79,34 +79,6 @@ python3 test_api.py
 
 ---
 
-## Public Cloud Deployment Guide
-
-This repository is pre-configured with automation files to make public deployment to **Render** and **Vercel** extremely straightforward.
-
-### 🌐 1. Backend Deployment (Render)
-
-We have provided a Render Blueprint configuration file (`render.yaml`). This automatically spins up a PostgreSQL database and a FastAPI backend service linked together.
-
-1. Create a free account on [Render](https://render.com).
-2. Create a new service and select **Blueprint**.
-3. Connect your GitHub repository.
-4. Render will parse the `render.yaml` file. Click **Apply**.
-5. Once deployment completes, copy your backend's public service URL (e.g. `https://inventory-backend-xxxx.onrender.com`).
-
-### 🎨 2. Frontend Deployment (Vercel)
-
-We have provided a Vercel configuration (`frontend/vercel.json`) to handle single-page routing:
-
-1. Create a free account on [Vercel](https://vercel.com).
-2. Connect your GitHub repository.
-3. Import the `frontend` folder as the root of the project.
-4. Add an **Environment Variable**:
-   - **Key**: `VITE_API_URL`
-   - **Value**: The public URL of your Render backend (e.g. `https://inventory-backend-xxxx.onrender.com`)
-5. Click **Deploy**. Vercel will build the frontend assets, inject your environment variable, and host it on a public domain.
-
----
-
 ## API Endpoints
 
 ### Product Management
